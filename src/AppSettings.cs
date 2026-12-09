@@ -45,6 +45,8 @@ namespace DouShen
                 s.CreateRestorePoint = Json.GetBool(d, "CreateRestorePoint", s.CreateRestorePoint);
                 s.AutoSaveReport = Json.GetBool(d, "AutoSaveReport", s.AutoSaveReport);
                 s.FeedbackUrl = Json.GetString(d, "FeedbackUrl", s.FeedbackUrl);
+                // 旧版本可能把空地址存进了设置，空值时回退到内置默认，而不是显示空白
+                if (string.IsNullOrWhiteSpace(s.FeedbackUrl)) s.FeedbackUrl = new AppSettings().FeedbackUrl;
                 s.LastCustomFolder = Json.GetString(d, "LastCustomFolder", s.LastCustomFolder);
             }
             catch { }
