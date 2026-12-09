@@ -1,0 +1,21 @@
+# 编译产物
+obj/
+bin/
+*.pdb
+*.user
+
+# 运行时产生的隔离区与日志
+Quarantine/
+豆神数据/
+*.log
+*.zip
+
+# 系统
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# 编辑器
+.vs/
+.vscode/
+*.suo
