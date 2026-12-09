@@ -30,6 +30,7 @@ $compileArgs = @(
     '/r:System.Windows.Forms.dll',
     ('/win32icon:' + (Join-Path $root 'assets\app.ico')),
     ('/win32manifest:' + (Join-Path $src 'app.manifest')),
+    ('/resource:' + (Join-Path $root 'assets\icon.png') + ',DouShen.icon.png'),
     ('/out:' + (Join-Path $dist '豆神暴力清.exe'))
 ) + $sources
 

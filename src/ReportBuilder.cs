@@ -125,8 +125,9 @@ namespace DouShen
                 Version v = System.Reflection.Assembly.GetExecutingAssembly().GetName().Version;
                 return v.Major + "." + v.Minor + "." + v.Build;
             }
-            catch { return "3.1.0"; }
+            catch { return "3.2.0"; }
         }
     }
 }
+
 

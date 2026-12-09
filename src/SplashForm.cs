@@ -73,14 +73,11 @@ namespace DouShen
             // 发丝描边
             Theme.Stroke(g, Color.FromArgb(233, 233, 238), new Rectangle(0, 0, Width - 1, Height - 1), 28, 1f);
 
-            // 图标
+            // 图标（内置 PNG 资源，带透明通道）
             try
             {
-                using (Icon appIcon = new Icon(Application.ExecutablePath, 96, 96))
-                {
-                    g.InterpolationMode = InterpolationMode.HighQualityBicubic;
-                    g.DrawIcon(appIcon, new Rectangle(Width / 2 - 44, 46, 88, 88));
-                }
+                g.InterpolationMode = InterpolationMode.HighQualityBicubic;
+                g.DrawImage(AppArt.Logo(88), new Rectangle(Width / 2 - 44, 46, 88, 88));
             }
             catch { }
 

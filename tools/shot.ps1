@@ -29,6 +29,8 @@ public class W {
 
 # 演示副本：用 asInvoker 清单重新编译一份到 TEMP，避免 UAC 打断截图
 $demoExe = Join-Path $env:TEMP 'doushen_demo.exe'
+Get-Process -Name 'doushen_demo' -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+Start-Sleep -Milliseconds 300
 $csc = Join-Path $env:SystemRoot 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
 $sources = Get-ChildItem -LiteralPath (Join-Path $root 'src') -Filter *.cs | ForEach-Object { $_.FullName }
 $compileArgs = @(
@@ -36,6 +38,7 @@ $compileArgs = @(
     '/r:System.dll', '/r:System.Core.dll', '/r:System.Drawing.dll', '/r:System.Windows.Forms.dll',
     ('/win32icon:' + (Join-Path $root 'assets\app.ico')),
     ('/win32manifest:' + (Join-Path $root 'tools\demo.manifest')),
+    ('/resource:' + (Join-Path $root 'assets\icon.png') + ',DouShen.icon.png'),
     ('/out:' + $demoExe)
 ) + $sources
 & $csc @compileArgs | Out-Null

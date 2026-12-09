@@ -136,19 +136,16 @@ namespace DouShen
             brandLogo = null;
             try
             {
-                using (Icon appIcon = new Icon(Application.ExecutablePath, 40, 40))
+                PictureBox pic = new PictureBox
                 {
-                    PictureBox pic = new PictureBox
-                    {
-                        Image = appIcon.ToBitmap(),
-                        SizeMode = PictureBoxSizeMode.StretchImage,
-                        Size = new Size(38, 38),
-                        Location = new Point(22, 24),
-                        BackColor = Theme.Card
-                    };
-                    brand.Controls.Add(pic);
-                    brandLogo = pic;
-                }
+                    Image = AppArt.Logo(38),
+                    SizeMode = PictureBoxSizeMode.StretchImage,
+                    Size = new Size(38, 38),
+                    Location = new Point(22, 24),
+                    BackColor = Theme.Card
+                };
+                brand.Controls.Add(pic);
+                brandLogo = pic;
             }
             catch { }
 

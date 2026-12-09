@@ -44,18 +44,15 @@ namespace DouShen
 
             try
             {
-                using (Icon appIcon = new Icon(Application.ExecutablePath, 72, 72))
+                PictureBox pic = new PictureBox
                 {
-                    PictureBox pic = new PictureBox
-                    {
-                        Image = appIcon.ToBitmap(),
-                        SizeMode = PictureBoxSizeMode.StretchImage,
-                        Size = new Size(70, 70),
-                        Location = new Point(34, 40),
-                        BackColor = Color.White
-                    };
-                    hero.Controls.Add(pic);
-                }
+                    Image = AppArt.Logo(70),
+                    SizeMode = PictureBoxSizeMode.StretchImage,
+                    Size = new Size(70, 70),
+                    Location = new Point(34, 40),
+                    BackColor = Color.White
+                };
+                hero.Controls.Add(pic);
             }
             catch { }
 

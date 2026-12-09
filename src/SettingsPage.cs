@@ -12,7 +12,6 @@ namespace DouShen
         private readonly MainForm shell;
         private CButton segQuick, segFull;
         private Switch swHeuristic, swDefender, swRestore, swReport;
-        private Field txtFeedback;
         private ListBox ignoreBox;
         private Label lblDataPath;
 
@@ -168,7 +167,7 @@ namespace DouShen
 
             Label fbLabel = new Label
             {
-                Text = "反馈地址（GitHub 项目地址，留空则不显示）",
+                Text = "项目地址（固定，不可修改）",
                 Font = Theme.Regular(9f),
                 ForeColor = Theme.Sub,
                 Location = new Point(22, 196),
@@ -176,13 +175,15 @@ namespace DouShen
             };
             card2.Controls.Add(fbLabel);
 
-            txtFeedback = new Field("https://github.com/你的账号/豆神暴力清/issues")
+            Label fbUrl = new Label
             {
-                Location = new Point(22, 220),
-                Size = new Size(560, 36)
+                Text = "https://github.com/ttj666ttj/clean",
+                Font = Theme.Medium(9.5f),
+                ForeColor = Theme.Ink,
+                Location = new Point(22, 224),
+                AutoSize = true
             };
-            txtFeedback.TextChanged += delegate { SaveAll(); };
-            card2.Controls.Add(txtFeedback);
+            card2.Controls.Add(fbUrl);
 
             y += 292;
 
@@ -281,7 +282,6 @@ namespace DouShen
             swDefender.On = s.EnableDefender;
             swRestore.On = s.CreateRestorePoint;
             swReport.On = s.AutoSaveReport;
-            txtFeedback.Text = s.FeedbackUrl;
             LoadIgnore();
         }
 
@@ -300,7 +300,7 @@ namespace DouShen
             s.EnableDefender = swDefender.On;
             s.CreateRestorePoint = swRestore.On;
             s.AutoSaveReport = swReport.On;
-            s.FeedbackUrl = txtFeedback == null ? s.FeedbackUrl : txtFeedback.Text.Trim();
+            s.FeedbackUrl = "https://github.com/ttj666ttj/clean/issues";
             s.Save();
         }
     }
